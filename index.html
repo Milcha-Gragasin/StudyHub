@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudentHub | All your tools in one place</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Sidebar navigation -->
+  <nav class="sidebar" aria-label="Main">
+    <div class="side-head">
+    <h1 class="brand"><span class="lbl">StudentHub</span></h1>
+    <button type="button" class="side-toggle" id="side-toggle" aria-expanded="true" aria-label="Collapse sidebar">&#8249;</button>
+  </div>
+    <p class="nav-group">Study</p>
+    <button class="nav-btn active" data-view="overview"><span class="ic">◉</span><span class="lbl">Overview</span></button>
+    <button class="nav-btn" data-view="tasks"><span class="ic">✓</span><span class="lbl">To-do list</span></button>
+    <button class="nav-btn" data-view="schedule"><span class="ic">▦</span><span class="lbl">Class schedule</span></button>
+    <button class="nav-btn" data-view="deadlines"><span class="ic">⚑</span><span class="lbl">Deadlines</span></button>
+    <button class="nav-btn" data-view="timer"><span class="ic">◔</span><span class="lbl">Study timer</span></button>
+    <button class="nav-btn" data-view="progress"><span class="ic">▲</span><span class="lbl">Progress</span></button>
+    <p class="nav-group">Learn</p>
+    <button class="nav-btn" data-view="quiz-app"><span class="ic">?</span><span class="lbl">Quiz</span></button>
+    <p class="nav-group">Showcase</p>
+    <button class="nav-btn" data-view="portfolio"><span class="ic">★</span><span class="lbl">Portfolio</span></button>
+  </nav>
+
+  <main>
+    <!-- OVERVIEW -->
+    <section id="overview" class="view active">
+      <div class="hero">
+        <div><h2 id="greet">Hello</h2><p id="today"></p><p id="nudge"></p></div>
+        <div class="ring" id="ov-ring"><div><b>0%</b><small>course progress</small></div></div>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="two-col">
+        <div class="panel"><h3>Next deadlines</h3><ul class="list" id="ov-deadlines"></ul></div>
+        <div class="panel"><h3>Today's classes</h3><ul class="list" id="ov-classes"></ul></div>
+      </div>
+    </section>
+
+    <!-- TASKS -->
+    <section id="tasks" class="view">
+      <h2>To-do list</h2>
+      <form id="task-form" class="row" novalidate>
+        <input id="task-input" placeholder="What do you need to do?" maxlength="100" aria-label="New task">
+        <button class="btn">Add task</button>
+      </form>
+      <p class="error" id="task-error"></p>
+      <div class="filters" id="task-filters">
+        <button class="chip active" data-f="all">All</button>
+        <button class="chip" data-f="open">Open</button>
+        <button class="chip" data-f="done">Done</button>
+      </div>
+      <ul class="list" id="task-list"></ul>
+    </section>
+
+    <!-- SCHEDULE -->
+    <section id="schedule" class="view">
+      <h2>Class schedule</h2>
+      <form id="class-form" class="grid-form" novalidate>
+        <input id="class-subject" placeholder="Subject (e.g. Web Systems)" maxlength="50" aria-label="Subject">
+        <select id="class-day" aria-label="Day"></select>
+        <input id="class-start" type="time" aria-label="Start time">
+        <input id="class-end" type="time" aria-label="End time">
+        <input id="class-room" placeholder="Room (optional)" maxlength="20" aria-label="Room">
+        <button class="btn">Add class</button>
+      </form>
+      <p class="error" id="class-error"></p>
+      <div id="schedule-list"></div>
+    </section>
+
+    <!-- DEADLINES -->
+    <section id="deadlines" class="view">
+      <h2>Assignment deadlines</h2>
+      <form id="dl-form" class="grid-form" novalidate>
+        <input id="dl-title" placeholder="Assignment title" maxlength="80" aria-label="Title">
+        <input id="dl-subject" placeholder="Subject" maxlength="50" aria-label="Subject">
+        <input id="dl-date" type="date" aria-label="Due date">
+        <button class="btn">Add deadline</button>
+      </form>
+      <p class="error" id="dl-error"></p>
+      <ul class="list" id="dl-list"></ul>
+    </section>
+
+    <!-- TIMER -->
+    <section id="timer" class="view">
+      <h2>Study timer</h2>
+      <div class="panel timer-box">
+        <div class="filters" id="mode-btns">
+          <button class="chip active" data-min="25" data-mode="Focus">Focus 25</button>
+          <button class="chip" data-min="5" data-mode="Short break">Break 5</button>
+          <button class="chip" data-min="15" data-mode="Long break">Long break 15</button>
+        </div>
+        <div class="dial" id="dial"><div class="clock" id="clock" role="timer" aria-live="off">25:00</div></div>
+        <p class="muted" id="mode-label">Focus</p>
+        <div class="row center">
+          <button class="btn" id="t-start">Start</button>
+          <button class="btn ghost" id="t-reset">Reset</button>
+        </div>
+        <p class="muted">Focus sessions finished today: <strong id="sessions">0</strong></p>
+      </div>
+    </section>
+
+    <!-- PROGRESS -->
+    <section id="progress" class="view">
+      <h2>Academic progress</h2>
+      <form id="pg-form" class="grid-form" novalidate>
+        <input id="pg-subject" placeholder="Subject" maxlength="50" aria-label="Subject">
+        <input id="pg-total" type="number" min="1" max="200" placeholder="Total lessons" aria-label="Total lessons">
+        <button class="btn">Track subject</button>
+      </form>
+      <p class="error" id="pg-error"></p>
+      <div id="pg-list"></div>
+    </section>
+  <section id="quiz-app" class="view">
+<h2>Quiz</h2>
+<nav class="nav" aria-label="Quiz menu"><button class="on" data-go="home">Play</button><button data-go="history">History</button></nav>
+    <!-- HOME: choose a subject and quiz length -->
+    <section id="home" class="screen">
+      <h2>Pick a subject</h2>
+      <p class="sub">Each question has a 20 second timer. Questions and answers are shuffled every time.</p>
+      <div class="cats" id="cats"></div>
+      <div class="bar-row">
+        <div class="lens" id="lens" role="group" aria-label="Number of questions">
+          <span>Questions:</span>
+          <button data-n="3">3</button><button data-n="5" class="on">5</button><button data-n="6">6</button>
+          <span>Time:</span><select id="secs" aria-label="Time per question"><option value="15">15s</option><option value="20" selected>20s</option><option value="30">30s</option><option value="60">60s</option><option value="0">No timer</option></select>
+        </div>
+        <button class="go" id="start">Start quiz</button>
+      </div>
+      <p class="err" id="home-err" role="alert"></p>
+      <div class="mine">
+        <h3>Or make a quiz from your own notes</h3>
+        <p class="sub">Upload a .txt, .md or .docx file, or paste your notes. Key sentences become fill-in-the-blank questions. For a PDF, copy the text and paste it below.</p>
+        <input type="file" id="f-file" accept=".txt,.md,.csv,.html,.docx" aria-label="Notes file">
+        <textarea id="f-text" rows="5" placeholder="...or paste your notes here" aria-label="Pasted notes"></textarea>
+        <div class="bar-row">
+          <label>Number of questions <input type="number" id="f-count" min="1" max="50" value="10"></label>
+          <button class="go" id="f-go">Create quiz from notes</button>
+        </div>
+        <p class="err" id="f-msg" role="status"></p>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quiz" class="screen" hidden>
+      <div class="meta"><span id="q-count"></span><span id="q-cat"></span><span class="time" id="q-time">20</span></div>
+      <div class="track"><i id="q-progress"></i></div>
+      <div class="track timer"><i id="q-timebar"></i></div>
+      <h2 id="q-text" class="question"></h2>
+      <div class="opts" id="opts"></div>
+      <div class="fb" id="fb" hidden><b id="fb-title"></b><p id="fb-text"></p></div>
+      <button class="go" id="next" hidden>Next question</button>
+    </section>
+
+    <!-- RESULTS -->
+    <section id="results" class="screen" hidden>
+      <div class="score-card">
+        <p id="r-msg"></p>
+        <div class="big"><span id="r-score">0</span><small id="r-total"></small></div>
+        <p id="r-pct"></p>
+      </div>
+      <div class="bar-row">
+        <button class="go" id="again">Play again</button>
+        <button class="ghost" id="to-home">Choose another subject</button>
+      </div>
+      <h3>Review your answers</h3>
+      <div id="review"></div>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="history" class="screen" hidden>
+      <h2>Quiz history</h2>
+      <div id="hist-list"></div>
+      <button class="ghost" id="clear">Clear history</button>
+    </section>
+  </section>
+<section id="portfolio" class="view">
+  <nav class="pf-nav" id="pf-nav" aria-label="Portfolio sections"></nav>
+  <div id="pf-body"></div>
+</section>
+</main>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
